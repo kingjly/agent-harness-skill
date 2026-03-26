@@ -6,7 +6,7 @@
 ![范围](https://img.shields.io/badge/Scope-Any%20Agent-0a7f5a)
 ![语言](https://img.shields.io/badge/Languages-English%20%7C%20Chinese-8a2be2)
 ![方法](https://img.shields.io/badge/Approach-Task%20Logic%20First-f59e0b)
-![状态](https://img.shields.io/badge/Status-Ready%20to%20Publish-111827)
+![状态](https://img.shields.io/badge/Status-Published-111827)
 
 一个面向任意智能体系统的中英双语技能包，用来设计、审查和改进运行框架，并坚持任务逻辑优先，而不是先套固定架构。
 

@@ -6,7 +6,7 @@
 ![Scope](https://img.shields.io/badge/Scope-Any%20Agent-0a7f5a)
 ![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Chinese-8a2be2)
 ![Approach](https://img.shields.io/badge/Approach-Task%20Logic%20First-f59e0b)
-![Status](https://img.shields.io/badge/Status-Ready%20to%20Publish-111827)
+![Status](https://img.shields.io/badge/Status-Published-111827)
 
 A bilingual skill bundle for designing, reviewing, and improving agent harnesses with a task-logic-first approach.
 
