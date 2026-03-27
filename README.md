@@ -5,13 +5,14 @@
 ![Type](https://img.shields.io/badge/Type-Skill%20Bundle-1f6feb)
 ![Scope](https://img.shields.io/badge/Scope-Any%20Agent-0a7f5a)
 ![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Chinese-8a2be2)
-![Approach](https://img.shields.io/badge/Approach-Task%20Logic%20First-f59e0b)
-![Status](https://img.shields.io/badge/Status-Published-111827)
+![Approach](https://img.shields.io/badge/Approach-Usage%20Context%20%2B%20Task%20Logic-f59e0b)
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
 
-A bilingual skill bundle for designing, reviewing, and improving agent harnesses with a task-logic-first approach.
+A bilingual skill bundle for designing, reviewing, and improving agent harnesses by starting from actual usage context and real task logic instead of abstract architecture first.
 
-Instead of forcing every agent into the same architecture, this repository helps you decide:
+This repository helps you decide:
 
+- what real usage context the project is serving
 - whether a harness layer is needed at all
 - how thick that harness should be
 - which control points are actually necessary
@@ -21,7 +22,8 @@ Instead of forcing every agent into the same architecture, this repository helps
 
 - Works for any agent, not just coding agents
 - Supports both new-project design and existing-system review
-- Focuses on minimum necessary structure, not framework maximalism
+- Starts from usage context before architecture judgment
+- Focuses on minimum necessary structure instead of framework maximalism
 - Separates operating procedure, output template, diagnostic reference, and advanced judgment
 - Ships in English and Chinese
 
@@ -38,8 +40,8 @@ Each package contains four files:
 |---|---|
 | `SKILL.md` | Main operating procedure |
 | `TEMPLATE.md` | Standard output templates |
-| `REFERENCE.md` | Failure modes, signals, anti-patterns, and inspection order |
-| `ADVANCED.md` | Trade-offs, competing hypotheses, and redesign thresholds |
+| `REFERENCE.md` | Context dimensions, failure modes, signals, anti-patterns, and inspection order |
+| `ADVANCED.md` | Trade-offs, competing hypotheses, context mismatch, and redesign thresholds |
 
 ## When To Use This
 
@@ -47,11 +49,12 @@ Use this repository when you need to:
 
 - start a new agent project without overbuilding the runtime
 - review a long-running or unstable agent system
+- judge whether the current architecture actually fits the real usage context
 - diagnose whether a problem is really a harness problem
 - retrofit recovery, verification, observability, or control points into an existing system
 - explain why a structure should be added, removed, or kept thin
 
-Do not use it when the task is just a simple single-turn prompt improvement with no structural decision to make.
+Do not use it when the task is only a simple single-turn prompt improvement with no structural decision to make.
 
 ## Quick Start
 
@@ -64,6 +67,7 @@ Do not use it when the task is just a simple single-turn prompt improvement with
 
 Use it to determine:
 
+- the actual usage context
 - whether you are in design mode or review mode
 - whether the issue really belongs to the harness layer
 - whether the harness should be thin, medium, or thick
@@ -73,6 +77,7 @@ Use it to determine:
 
 The template keeps outputs consistent across:
 
+- actual usage context
 - task logic and assumptions
 - primary diagnosis or design judgment
 - evidence
@@ -82,12 +87,12 @@ The template keeps outputs consistent across:
 
 ### 4. Open deeper files only when needed
 
-- `REFERENCE.md`: for failure modes, signals, anti-patterns, and inspection order
-- `ADVANCED.md`: for ambiguous root causes, structural redesign decisions, and trade-offs
+- `REFERENCE.md`: for context dimensions, failure modes, signals, anti-patterns, and inspection order
+- `ADVANCED.md`: for ambiguous root causes, context mismatch, redesign thresholds, and trade-offs
 
 ## Design Principles
 
-1. Task logic comes before architecture.
+1. Actual usage context and task logic come before architecture.
 2. One pass should focus on one primary issue or one primary structural decision.
 3. Evidence comes before confident diagnosis.
 4. Minimum useful change comes before broad redesign.
@@ -118,6 +123,7 @@ The template keeps outputs consistent across:
 
 Use the skill to define:
 
+- actual usage context
 - task goal and completion condition
 - side effects and external dependencies
 - minimum necessary harness thickness
@@ -127,6 +133,7 @@ Use the skill to define:
 
 Use the skill to identify:
 
+- the real usage context
 - the primary failure symptom
 - the most likely problem layer
 - the minimum useful correction
@@ -142,13 +149,13 @@ Many agent projects jump too quickly into structure:
 - evaluators without verification requirements
 - human handoff paths without actual risk
 
-This repository exists to push the opposite discipline: start from the task, then add only what earns its keep.
+This repository pushes the opposite discipline: understand the usage context, understand the task, then add only what earns its keep.
 
 ## Contributing
 
 Good contributions usually improve one of these areas:
 
-- sharper task-to-structure judgment
+- sharper context-to-structure judgment
 - clearer failure mode classification
 - better validation guidance
 - less overdesign in recommended harness changes

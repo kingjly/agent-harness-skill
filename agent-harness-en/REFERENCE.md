@@ -6,6 +6,31 @@ Use this file to classify the problem and decide what to inspect first.
 
 Do not treat it as an encyclopedia. Read only the entries that are directly relevant to the current task.
 
+## Judge Actual Usage Context First
+
+Before judging architecture, judge how the project is actually used.
+
+At minimum inspect these dimensions:
+
+- who the users are, or which upstream system calls it
+- whether execution is synchronous, asynchronous, batch, or event-driven
+- frequency, scale, and concurrency pressure
+- latency expectations and timeout tolerance
+- business cost of incorrect results
+- whether actions have real side effects and whether they are reversible
+- whether human intervention is allowed and what it costs
+- whether evidence retention, auditability, or accountability is required
+
+If these dimensions are unclear, do not jump straight to “too thin” or “too thick” conclusions.
+
+## How Context Changes Architecture Judgment
+
+- high-frequency, low-risk, low-side-effect contexts usually favor thinner structure
+- long-running, asynchronous, cross-stage contexts are more likely to need state boundaries and recovery
+- high-risk, low-tolerance, high-audit contexts are more likely to need verification, evidence retention, and human handoff
+- high-concurrency or latency-sensitive contexts usually do not justify extra layers without a clear payoff
+- the same task logic can justify different harness decisions under different contexts
+
 ## Separate Problem Types First
 
 ### Task Definition Problem
@@ -293,13 +318,14 @@ Good fit for:
 
 Check in this order:
 
-1. task logic and completion condition
-2. stopping condition
-3. state boundaries
-4. actions and side effects
-5. verification needs
-6. recovery strategy
-7. human handoff
-8. observability and metrics
+1. actual usage context and service goal
+2. task logic and completion condition
+3. stopping condition
+4. state boundaries
+5. actions and side effects
+6. verification needs
+7. recovery strategy
+8. human handoff
+9. observability and metrics
 
 Only after these are examined should you move into deeper structural redesign questions.

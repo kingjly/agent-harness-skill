@@ -56,6 +56,13 @@ Default priority:
 
 - the failure sits in state, stages, control points, recovery, stop conditions, verification, or handoff structure
 
+### More Like Context Mismatch Causing An Architecture Problem
+
+- the current architecture was designed for an older usage pattern
+- the project has shifted from low-frequency to high-frequency use, or from assisted operation to autonomous execution
+- task logic changed little, but latency, concurrency, risk, or audit requirements changed materially
+- the architecture is not abstractly wrong, but it no longer fits the real usage context
+
 ### More Like Model Capability
 
 - key reasoning still fails even after structure and prompt organization are sane
@@ -90,6 +97,28 @@ Consider it when most of these are true:
 - the current control points are fundamentally misplaced
 
 If the issue is local, do not use it as an excuse for a full rebuild.
+
+## Context Shift And Architecture Mismatch
+
+For existing projects, check a common failure mode separately:
+
+the architecture may not be absolutely wrong, but the actual usage context has changed.
+
+Common signals:
+
+- traffic growth makes the original synchronous flow collapse
+- manual fallback used to be acceptable, but now full automation is required
+- low-risk actions have turned into high-risk actions
+- previously only outputs mattered, but now audit trails and evidence retention are required
+
+When this happens, write down:
+
+- what the old context was
+- what the current context is
+- which constraint changed
+- which layer of the current structure is now mismatched
+
+Then decide whether the fix should stay minimal or become structural.
 
 ## Validation Design
 
